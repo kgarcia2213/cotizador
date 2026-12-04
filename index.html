@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cotizador de sillas, mesas y accesorios para eventos.">
+  <title>Cotizador | Sillas, mesas y accesorios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Cotizador, inicio"><span><b>ALQUILER DE SILLAS Y MESAS PARA EVENTOS</b></span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a><a href="#calculadora">Calculadora</a>
+    </nav>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Abrir cotización"><span class="cart-icon" aria-hidden="true">&#x1F6D2;&#xFE0E;</span><b id="cart-count">0</b></button>
+  </header>
+
+  <main id="inicio">
+    <section class="section" id="calculadora">
+      <div class="section-heading"><div><p class="eyebrow">01 · COTIZAR</p><h2>Calculadora</h2></div><p>La cantidad de sillas y mesas se ajusta al número de invitados. El transporte se confirma aparte.</p></div>
+      <div class="calculator-layout">
+        <div class="calculator-panel">
+          <div class="field-block"><div class="field-label"><label for="guest-range">¿Cuántas personas?</label><output id="guest-output" for="guest-range">50 invitados</output></div><input id="guest-range" type="range" min="10" max="250" step="1" value="50"><div class="preset-row" id="presets"><button type="button" data-value="20">20</button><button type="button" data-value="30">30</button><button type="button" data-value="50" class="selected">50</button><button type="button" data-value="80">80</button><button type="button" data-value="100">100</button><button type="button" data-value="150">150</button></div></div>
+          <fieldset><legend>Tipo de silla</legend><div class="choice-grid"><label class="choice active"><input type="radio" name="chair" value="p1" checked><span>Sillas plásticas<small>$0.50 / unidad</small></span></label><label class="choice"><input type="radio" name="chair" value="p2"><span>Sillas plegables<small>$1.00 / unidad</small></span></label></div></fieldset>
+          <fieldset><legend>Tipo de mesa</legend><div class="choice-grid"><label class="choice active"><input type="radio" name="table" value="p4" checked><span>Rectangulares<small>6 personas · $6.00</small></span></label><label class="choice"><input type="radio" name="table" value="p3"><span>Cuadradas<small>4 personas · $3.00</small></span></label></div></fieldset>
+          <div class="option-row"><label class="check-choice" id="linen-option"><input id="linen-check" type="checkbox"><span><strong>Manteles de colores</strong><small id="linen-note">Variedad de colores · $1.50 c/u</small></span></label><label class="check-choice"><input id="tent-check" type="checkbox"><span><strong>Tolda para exterior</strong><small>Protección contra sol y lluvia</small></span></label></div>
+        </div>
+        <aside class="quote-panel"><div class="quote-top"><span>PAQUETE</span></div><div id="quote-items" class="quote-items"></div><div class="total-row"><span>Subtotal estimado</span><strong id="quote-total">$0.00</strong></div><p class="fine-print">* El flete se calculará según la zona de entrega.</p><div class="stack-actions"><button class="button primary full" id="add-package" type="button">Añadir paquete al carrito</button><button class="button whatsapp full" id="quote-whatsapp" type="button">Enviar paquete por WhatsApp <span>↗</span></button></div></aside>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalogo"><div class="section-heading"><div><p class="eyebrow">02 · INVENTARIO</p><h2>Elige por unidad</h2></div><div class="catalog-tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar sillas, mesas, toldas..." aria-label="Buscar productos"></label><select id="category" aria-label="Filtrar por categoría"><option value="all">Todas las categorías</option><option value="sillas">Sillas</option><option value="mesas">Mesas</option><option value="manteles">Manteles</option><option value="toldas">Toldas</option><option value="catering">Catering</option></select></div></div><div id="product-grid" class="product-grid"></div></section>
+
+  </main>
+
+  <div class="modal-backdrop" id="cart-modal" aria-hidden="true"><section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title"><div class="modal-header"><div><p class="eyebrow">COTIZACIÓN</p><h2 id="cart-title">Tu selección</h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Cerrar carrito">×</button></div><div id="cart-items" class="cart-items"></div><div class="modal-total"><span>Subtotal mobiliario</span><strong id="cart-total">$0.00</strong></div><p class="fine-print">El precio de entrega se calcula según la zona.</p><button class="button whatsapp full" id="cart-whatsapp" type="button">Enviar selección por WhatsApp <span>↗</span></button></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer><span>ALQUILER DE SILLAS Y MESAS PARA EVENTOS</span></footer>
+  <span id="contact-whatsapp" hidden></span>
+  <script src="app.js?v=20260825-2"></script>
+</body>
+</html>
